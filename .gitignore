@@ -1,1 +1,21 @@
-// .gitignore
+# From your repo root
+@'
+# dependencies
+node_modules/
+# next / build
+.next/
+out/
+dist/
+build/
+.turbo/
+.vercel/
+coverage/
+# env & logs
+.env*
+*.log
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+'@ | Set-Content .gitignore -Encoding UTF8
+
