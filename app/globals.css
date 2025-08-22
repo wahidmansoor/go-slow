@@ -1,0 +1,63 @@
+/* app/globals.css */
+@import "tailwindcss";
+
+/* Prefer class-based dark mode (tailwind.config: darkMode: "class") */
+html { color-scheme: light dark; }
+
+/* Semantic CSS variables (optional, for future use) */
+:root {
+  --ov-bg:        #f8fafc;   /* zinc-50 */
+  --ov-fg:        #27272a;   /* zinc-800 */
+  --ov-surface:   #ffffff;   /* card/page surface */
+  --ov-accent:    #2563eb;   /* blue-600 */
+  --ov-muted:     #71717a;   /* zinc-500 */
+}
+
+.dark {
+  --ov-bg:        #0a0a0a;   /* near zinc-950 */
+  --ov-fg:        #e4e4e7;   /* zinc-200 */
+  --ov-surface:   #111113;   /* dark surface */
+  --ov-accent:    #60a5fa;   /* blue-400-ish */
+  --ov-muted:     #a1a1aa;   /* zinc-400 */
+}
+
+/* Page baseline */
+html, body { height: 100%; }
+body {
+  /* Tailwind utilities keep it consistent with components */
+  @apply bg-zinc-50 text-zinc-800 antialiased;
+  background-color: var(--ov-bg);
+  color: var(--ov-fg);
+}
+
+.dark body {
+  @apply bg-zinc-950 text-zinc-200;
+  background-color: var(--ov-bg);
+  color: var(--ov-fg);
+}
+
+/* Links */
+a {
+  @apply text-blue-600 underline-offset-2 hover:underline;
+}
+.dark a {
+  @apply text-blue-400;
+}
+
+/* Headings baseline (components can override as needed) */
+h1 { @apply text-3xl font-bold; }
+h2 { @apply text-2xl font-semibold; }
+h3 { @apply text-xl font-semibold; }
+
+/* Focus ring for accessibility */
+:where(button, a, input, select, textarea):focus {
+  @apply outline-none ring-2 ring-blue-400 ring-offset-2;
+}
+.dark :where(button, a, input, select, textarea):focus {
+  @apply ring-blue-300;
+}
+
+/* Utility: standard page container (use on landing pages if you like) */
+.container-page {
+  @apply mx-auto max-w-6xl px-4 sm:px-6 md:px-8;
+}
